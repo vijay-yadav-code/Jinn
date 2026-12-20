@@ -29,8 +29,7 @@ ERROR_MESSAGES: Final[dict[ErrorCode, str]] = {
         "Choose another model or verify it is available on your provider."
     ),
     ErrorCode.CONTEXT_TOO_LONG: (
-        "This conversation is too long for the model's context limit. "
-        "Start a new chat."
+        "This conversation is too long for the model's context limit. Start a new chat."
     ),
     ErrorCode.INVALID_REQUEST: (
         "The provider could not process this request. "
