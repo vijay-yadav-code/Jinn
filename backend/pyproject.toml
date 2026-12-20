@@ -2,7 +2,10 @@
 name = "jinn-backend"
 version = "0.0.0"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "keyring>=25.7.0",
+    "pydantic>=2.14.4",
+]
 
 [tool.uv]
 required-version = ">=0.13.10"
