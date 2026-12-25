@@ -19,4 +19,4 @@ We will use **sounddevice** for all audio input and output in the backend.
 
 ## Trade-offs
 
-sounddevice/PortAudio may require a system audio library on some Linux distributions. This is documented in the setup guide.
+sounddevice/PortAudio may require a system audio library on some Linux distributions. Required Linux audio packages and CI runner setup will be documented when M7–M8 are implemented (`docs/architecture/02-ci-cd.md` §7).

@@ -19,4 +19,4 @@ We will licence Jinn under the **GNU Affero General Public License v3.0 (AGPL-3.
 
 ## Trade-offs
 
-AGPL-3.0 is incompatible with some permissively licensed dependencies. Any new dependency must be checked for licence compatibility before it is added. Commercial use requires the user to comply with AGPL terms (source disclosure for modifications).
+AGPL-3.0 is incompatible with certain copyleft (such as GPLv2-only) and proprietary dependencies, though compatible with standard permissive licenses (MIT, BSD, Apache-2.0). Any new dependency must be checked for license compatibility before it is added. Commercial use requires the user to comply with AGPL terms (source disclosure for modified network services).

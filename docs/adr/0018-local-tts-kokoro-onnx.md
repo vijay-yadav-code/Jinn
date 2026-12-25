@@ -22,4 +22,4 @@ We will use **kokoro-onnx** for local TTS. Like local STT (`ADR-0017`), it runs 
 
 ## Trade-offs
 
-kokoro-onnx is a newer project than alternatives like Piper. If maintenance stalls, switching to another ONNX-based TTS model is a catalog and adapter change, not an architecture change — the TTS adapter interface stays the same. The specific voice selection is decided when the owner provides catalog entries (M2).
+kokoro-onnx is a newer project than alternatives like Piper. If maintenance stalls, switching to another ONNX-based TTS model is a catalog and adapter change, not an architecture change — the TTS adapter interface stays the same. The specific curated voice selection is added to the catalog when TTS support is implemented (M8).

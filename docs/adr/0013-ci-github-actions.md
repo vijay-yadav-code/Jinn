@@ -19,4 +19,4 @@ We will use **GitHub Actions** for CI.
 
 ## Trade-offs
 
-GitHub Actions runner availability can vary. For the installer build in M8, macOS and Linux runners are needed — if costs become an issue, self-hosted runners are an option decided by ADR at that time.
+GitHub Actions runner availability can vary. For the installer builds in M9 (`docs/architecture/02-ci-cd.md` §8), Windows, macOS, and Linux runners are needed — if runner availability or costs become an issue, self-hosted runners are an option decided by ADR at that time.

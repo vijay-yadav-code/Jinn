@@ -19,4 +19,4 @@ We will use **faster-whisper** with the **`small.en` model** for local STT.
 
 ## Trade-offs
 
-`small.en` is accurate for clear speech but may struggle with heavy accents or background noise. The `medium.en` model is more accurate but slower to load — if users report accuracy problems, switching models is a catalog update, not a code change. Whether the model runs inside the backend process or in a separate process is decided by ADR before M6, after a RAM measurement.
+`small.en` is accurate for clear speech but may struggle with heavy accents or background noise. The `medium.en` model is more accurate but slower to load — if users report accuracy problems, switching models is a catalog update, not a code change. Running `faster-whisper` in a separate child process so unloading cleanly frees RAM (M7) is decided in `ADR-0017` (`0017-stt-separate-process.md`).
