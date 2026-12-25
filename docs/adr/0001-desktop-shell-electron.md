@@ -16,8 +16,8 @@ We will use **Electron** as the desktop shell.
 - Ships its own runtime — no separate install needed for the user.
 - Mature ecosystem with strong cross-platform support.
 - Allows the UI to be built with standard web technologies (React + TypeScript).
-- Electron is restricted to the UI only — it has no direct OS access. The backend handles all OS-level work.
+- Electron is restricted to the UI shell (handling only standard desktop window lifecycle and spawning/stopping the backend child process) — the backend handles all OS-level data, keychain, and tool work (`docs/architecture/07-ui.md` §1).
 
 ## Trade-offs
 
-Electron adds to the installer size and idle RAM compared to a native app. These costs are accepted and will be measured in M9 (hardening). Numeric limits are set after the first measurement — see `docs/architecture/14-performance.md`.
+Electron adds to the installer size and idle RAM compared to a native app. These costs are accepted and will be measured in M10 (hardening). Numeric limits are set after the first measurement — planned in `docs/architecture/14-performance.md`.

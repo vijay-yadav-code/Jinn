@@ -24,4 +24,4 @@ We will use **pnpm** for the UI and **uv** for the backend.
 
 ## Trade-offs
 
-Both are newer tools. If a contributor is unfamiliar, the setup guide (`01-repo-setup.md`) covers installation. Neither tool changes how dependencies are declared (`package.json` / `pyproject.toml`) — only how they are installed.
+Both are newer tools. If a contributor is unfamiliar, `CONTRIBUTING.md` covers contributor setup and daily commands, while `docs/architecture/01-repo-setup.md` documents the pinned toolchain files. Neither tool changes how dependencies are declared (`package.json` / `pyproject.toml`) — only how they are installed.

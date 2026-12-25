@@ -20,4 +20,4 @@ We will use the **keyring** Python library for all keychain operations.
 
 ## Trade-offs
 
-On some Linux distributions without a graphical keyring daemon, keyring falls back to a plaintext file. The app must detect this fallback and warn the user to install a keyring backend. This is documented in the setup guide.
+On Linux distributions without an active keyring daemon (including headless CI runners), `keyring` can fall back to fail, null, or plaintext backends. Jinn must reject insecure or unavailable backends and show a friendly error instructing the user to enable a system keychain (Secret Service or KWallet), while automated tests use `FakeOSAdapter` (`docs/architecture/03-testing.md` §4.2, `13-os-adapter.md`).

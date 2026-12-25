@@ -13,10 +13,10 @@ We will use the official **`openai` Python SDK** (`AsyncOpenAI` configured with 
 
 ## Reasons
 
-- Handles streaming SSE chunks, tool-call delta assembly, timeouts, and retries reliably out of the box.
+- Handles HTTP transport, SSE chunk parsing, typed request/response models, and typed SDK exception classes cleanly while letting `OpenAICompatProvider` configure granular `httpx.Timeout` limits and disable silent retries (`max_retries=0`) per `docs/architecture/06-backend-agent.md` §3.
 - Supports both OpenAI (`https://api.openai.com/v1`) and local Ollama (`http://localhost:11434/v1`) through `base_url` parameterization without duplicating client code.
 - Keeps the dependency isolated behind `LLMProvider` so non-OpenAI-compatible providers can plug in separately later.
 
 ## Trade-offs
 
-Adds the `openai` package as a backend dependency instead of a raw `httpx` client. This is accepted to avoid maintaining fragile custom SSE and tool-call stream parsing logic.
+Adds the `openai` package (and its `httpx` dependency) instead of writing custom raw SSE parsing. `OpenAICompatProvider` still implements normalization on top of SDK stream chunks (indexed tool-call fragment assembly, fallback IDs, malformed JSON handling, and finish-reason edge cases) to shield the agent loop from provider quirks (`docs/architecture/06-backend-agent.md` §3).
