@@ -24,7 +24,7 @@ body:
     attributes:
       label: Where?
       description: The file, page, or section this is about.
-      placeholder: "e.g. docs/architecture/01-repo-setup.md §5"
+      placeholder: "e.g. CONTRIBUTING.md §5 or docs/architecture/05-protocol.md §2"
     validations:
       required: true
 
