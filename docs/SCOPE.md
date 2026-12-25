@@ -31,7 +31,7 @@
 
 ## 1. What Jinn is
 
-Jinn is a **lightweight desktop AI assistant**. It works on the user's computer the way a skilled power user would: it searches the web, runs commands, uses tools, and can talk by voice.
+Jinn is a **desktop AI assistant**. It works on the user's computer the way a skilled power user would: it searches the web, runs commands, uses tools, and can talk by voice.
 
 Jinn has no AI model of its own. It connects to AI providers that the user chooses and configures (see §5).
 
@@ -139,7 +139,7 @@ Jinn needs three AI capabilities: an LLM, STT, and TTS.
 
 - The user enters a key in the Settings screen. Jinn stores it only in the OS keychain — never in plain text, logs, the settings file, the database, or the code.
 - One key is saved per provider. If the LLM, STT, and TTS all use the same provider, the user pastes the key only once.
-- After saving, the UI shows only "saved". The key is never displayed again.
+- After saving, the UI shows only "Saved". The key is never displayed again.
 
 **First run and Settings**
 
@@ -184,10 +184,12 @@ Jinn needs three AI capabilities: an LLM, STT, and TTS.
 
 > These are non-negotiable requirements. They apply to every task and milestone.
 
-- **User approval is required** before every shell command, file write or delete, install, system settings change, and any action that sends data out. Read-only actions run without asking. The backend enforces this — not the AI model.
-- **Tool hints are advisory only.** Third-party tool servers are untrusted and run with the user's permissions. The user adds them manually and sees a clear warning. There is no plugin marketplace.
+- **User approval is required** before every shell command, file write or delete, install, system settings change, outbound web tool (`web_fetch`, `web_search`), and any other action that sends data out. The backend enforces this — not the AI model.
+- **Allow-listed local read-only tools only:** Only built-in local read-only tools on Jinn's explicit backend allow-list (such as reading local files, listing folders, or reading system info) run without asking. Every other built-in tool requires approval.
+- **Why `web_fetch` and `web_search` require approval (explicit security decision):** Even though fetching a page or running a search looks "read-only", both send URLs or queries off the user's machine. If local file reads and outbound web tools both ran without prompting, prompt injection in untrusted content could instruct the model to read a private file and exfiltrate its contents in an outbound URL or search query. Requiring approval for `web_fetch` and `web_search` closes that exfiltration path.
+- **Tool hints are advisory only; all third-party tools require approval.** MCP hints (such as `readOnlyHint`) are never trusted for safety decisions. Third-party tool servers are untrusted and run with the user's permissions: the user adds them manually, sees a clear warning, and **every third-party tool call always requires explicit user approval**. There is no plugin marketplace.
 - **Content from the web and from files is untrusted data.** It must never be able to issue instructions to Jinn (prompt injection).
-- **Web fetch** opens only `http` and `https`. It refuses local and private network addresses.
+- **Web fetch** opens only `http` and `https` and checks resolved IPs on every hop (including redirects) to refuse loopback, private-network, and link-local addresses.
 - **The backend accepts connections only from Jinn's own UI** (localhost, random token, Origin check).
 - **Tools that touch the user's machine always run locally.** They are never hosted on a remote server.
 - **Chat history stays on the user's machine.**
@@ -227,7 +229,7 @@ A technology that fails this test stays out.
 
 ---
 
-## 12. Licence and distribution
+## 12. License and distribution
 
 Jinn is open source under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
 

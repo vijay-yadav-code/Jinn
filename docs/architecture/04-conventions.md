@@ -4,7 +4,7 @@
 >
 > - **What Jinn does** (product scope and safety invariants): `docs/SCOPE.md`
 > - **How Jinn is built**: `docs/architecture/00-master.md`
-> - **Formatting & check commands**: `docs/architecture/01-repo-setup.md` §5
+> - **Formatting & check commands**: `CONTRIBUTING.md` §5
 > - **Rules for AI coding assistants**: `AGENTS.md`
 
 ---
@@ -36,7 +36,7 @@ Rules:
 - Names state what a thing is or does (`load_catalog`, not `process` or `handle_data`).
 - Booleans start with `is`, `has`, `can`, or `should` (`is_listening` / `isListening`).
 - Numeric values with units include the unit (`timeout_seconds`, `max_bytes`).
-- Avoid abbreviations except standard domain terms: `id`, `url`, `api`, `llm`, `stt`, `tts`, `mcp`, `ui`, `db`, `os`.
+- Avoid abbreviations except standard domain terms: `id`, `url`, `api`, `llm`, `stt`, `tts`, `mcp`, `ui`, `db`, `os`, `ws`, `env`, `stdio`, `args`, `app`.
 - Use glossary terms from `docs/SCOPE.md` (`tool server`, `catalog`, `backend`).
 - Never name a file or folder `utils`, `helpers`, `common`, `misc`, `manager`, or `data`. Name it after its job.
 
@@ -48,7 +48,7 @@ Rules:
 - Group related parameters into a typed object rather than passing long argument lists.
 - Keep dependencies unidirectional (no circular imports). Core logic depends on interfaces (`00-master.md` §4 Rule 3).
 - Inject dependencies via constructors or parameters so tests can swap in fakes (`03-testing.md` §4).
-- Keep OS-specific code inside `OSAdapter` (`00-master.md` §4 Rule 4).
+- Keep OS-specific code inside `OSAdapter` (`00-master.md` §4 Rule 4, aside from Electron main's narrow lifecycle/launcher boundary in `07-ui.md` §1).
 
 ### Cross-platform rules
 
@@ -95,7 +95,7 @@ Each project (`backend/` and `ui/`) maintains one dedicated config module (paths
 ### Rules
 
 - **No magic numbers or magic strings.** Put non-obvious constants in the config module with descriptive names (e.g. `IDLE_UNLOAD_SECONDS`). Trivial literals like `0`, `1`, `-1`, and `""` are fine.
-- Config constants live in code, not environment variables.
+- Tuning/config constants live in code, not `.env` files or environment variables.
 - **Pass config values in** rather than importing globals deep inside functions, so tests can supply short timeouts (`03-testing.md` §6).
 - Never invent provider defaults, model IDs, voices, or versions from memory — read them from the catalog or project docs (`AGENTS.md` §3).
 
@@ -106,7 +106,8 @@ Each project (`backend/` and `ui/`) maintains one dedicated config module (paths
 Per `00-master.md` §4 Rule 7:
 
 - Every UI ↔ backend message type is a **named constant**, defined once on each side in a dedicated constants module.
-- Never scatter raw message type strings across code or tests (the only exception is the constant-parity test in `03-testing.md` §7).
+- Never scatter raw message type strings across code or tests (the only exception is the protocol-parity tests in `03-testing.md` §7).
+- Because `ui/` and `backend/` are independent projects, place a clear sync-warning comment at the top of both the Python and TypeScript wire-constant/schema modules reminding contributors that any wire-value or schema edit must also update the other side and `05-protocol.md` (otherwise isolated unit tests still pass while runtime communication breaks).
 - Apply the same rule to shared setting keys, keychain item names, and error codes.
 - Exact message naming and wire format are defined in `05-protocol.md`; module paths live in `06-backend-agent.md` and `07-ui.md`.
 
@@ -144,8 +145,8 @@ Rules:
 
 ### Never log
 
-- API keys or credentials.
-- Auth headers or raw AI provider request/response bodies.
+- API keys, credentials, or WebSocket session tokens.
+- Auth headers, raw AI provider request/response bodies, or raw upstream exception messages (`str(exc)`).
 - User chat text, file contents, web page contents, clipboard contents, or voice transcripts.
 
 Log IDs, counts, byte sizes, tool names, and durations instead.
@@ -154,13 +155,13 @@ Log IDs, counts, byte sizes, tool names, and durations instead.
 
 The **action log** is a user-facing, readable audit trail of actions Jinn performed (`docs/SCOPE.md` §8, `11-safety.md`). Keep it separate from the technical application log.
 
-Technical logs write to console/stderr during startup and M1; rotating file logs inside the OS app-data directory (`OSAdapter`) are specified in `12-storage.md`.
+Technical logs write strictly to `sys.stderr` (never `sys.stdout`, which is reserved for the startup readiness JSON in `05-protocol.md` §1) and to rotating log files inside the OS app-data directory (`OSAdapter`), as specified in `12-storage.md`.
 
 ---
 
 ## 10. Checklist before requesting code review
 
-Verify before running final checks (`01-repo-setup.md` §5):
+Verify before running final checks (`CONTRIBUTING.md` §5):
 
 - [ ] No magic numbers or magic strings.
 - [ ] No raw message-type string literals.
@@ -170,4 +171,4 @@ Verify before running final checks (`01-repo-setup.md` §5):
 - [ ] No unexplained ignore comments, `TODO`s, or commented-out code.
 - [ ] User-facing errors explain what happened and what to do next.
 - [ ] Zero secrets, chat content, or file content in log calls.
-- [ ] No OS-specific calls outside `OSAdapter`.
+- [ ] No OS-specific calls outside `OSAdapter` (except Electron main lifecycle/launcher conventions per `07-ui.md` §1).

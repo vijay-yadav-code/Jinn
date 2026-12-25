@@ -4,7 +4,7 @@
 >
 > - **What Jinn does** (product scope and safety invariants): `docs/SCOPE.md`
 > - **How Jinn is built**: `docs/architecture/00-master.md`
-> - **Install, format, lint, type-check, and test commands**: `docs/architecture/01-repo-setup.md` (not repeated here)
+> - **Install, format, lint, type-check, and test commands**: `CONTRIBUTING.md` §4–§5 (not repeated here)
 > - **Rules for AI coding assistants**: `AGENTS.md`
 
 ---
@@ -12,7 +12,7 @@
 ## 1. What CI guarantees
 
 1. Every pull request to `main` and every push to `main` is verified across **Windows, macOS, and Linux**.
-2. CI runs the exact same commands contributors run locally (`01-repo-setup.md` §4 and §5).
+2. CI runs the exact same commands contributors run locally (`CONTRIBUTING.md` §4 and §5).
 3. CI never uses real API keys or real AI services; tests rely on the fakes in `03-testing.md`.
 4. Every run scans repository history for leaked secrets.
 5. CI installs strictly from lockfiles (`pnpm install --frozen-lockfile`, `uv sync --locked`).
@@ -39,6 +39,7 @@ Tool versions are read from their primary project files (`ui/.nvmrc`, `ui/packag
 | File | What it does | Milestone |
 |---|---|---|
 | `.github/workflows/ci.yml` | Change detection, lint, 3-OS test matrix, secret scan, and `CI OK` gate | M0 |
+| `.github/dependabot.yml` | Weekly grouped updates for SHA-pinned GitHub Actions | M0 |
 | Installer workflow | Cross-platform installer builds | M9 (planned — see §8) |
 
 Adding new workflow files or changing CI triggers/permissions requires maintainer review.
@@ -99,7 +100,8 @@ Run after their respective lint job passes, across:
 ## 6. Rules for actions and runners
 
 - **Pin every third-party action to a full commit SHA** with a human-readable version comment next to it. Never reference mutable tags or branch names.
-- Adding a new GitHub Action requires an ADR (`docs/adr/`) or explicit maintainer review.
+- **Automated SHA updates:** `.github/dependabot.yml` runs a weekly grouped check (`github-actions`) that opens PRs updating pinned commit SHAs and their `# vX.Y.Z` comments (gated by `CI OK` before merge).
+- Standard CI utility actions (checkout, toolchain setup, and path filtering such as `dorny/paths-filter`) require SHA pinning and maintainer review rather than an ADR; adding a new security, scanning, or release-publishing action (such as secret scanning in `ADR-0019`) requires an approved ADR (`docs/adr/`).
 - Use only the documented `-latest` runner labels (§5.3). If an upstream runner image update breaks CI, open an issue or investigate cleanly rather than silently disabling checks.
 
 ---
@@ -115,8 +117,8 @@ Run after their respective lint job passes, across:
 
 ## 8. Installer builds (planned for M9)
 
-Two open decisions in `00-master.md` §3 govern M9: the Python bundling approach and the installer packaging tool (each requires an approved ADR).
+M9 packages the app per OS on the CI runners using **python-build-standalone** (via `uv`, bundled into Electron `extraResources`) and **electron-builder** (Windows NSIS, macOS `dmg`, Linux `AppImage`/`deb`, per `00-master.md` §3).
 
-- M9 delivers cross-platform installer builds in CI (`00-master.md` §8).
-- Initial releases ship unsigned installers for testing (`docs/SCOPE.md` §12).
+- Initial releases ship unsigned installers for testing (`docs/SCOPE.md` §12); code signing and `electron-builder` auto-update follow after M10.
+- Each OS runner runs a smoke test on the built artifact verifying the bundled Python runtime starts the backend, completes the startup and WebSocket `auth` handshake, spawns a built-in stdio tool server, and exits with zero orphan processes (`03-testing.md` §7).
 - Installer workflows must follow the action pinning and runner rules in §6.
