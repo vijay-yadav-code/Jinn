@@ -18,6 +18,9 @@ select = ["E4", "E7", "E9", "F", "I", "N", "B", "ANN", "T20", "PLR2004", "FIX", 
 
 [tool.pyright]
 typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+exclude = [".venv", "**/__pycache__", "**/.*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
