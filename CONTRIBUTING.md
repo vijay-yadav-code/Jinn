@@ -47,6 +47,8 @@ jinn/
 ## 3. First-time setup
 
 1. Install **Git**, **Node.js**, **pnpm**, and **uv** (Section 1).
+   - You do **not** need to install Python separately — `uv` downloads the pinned Python version automatically.
+   - Optional: Node version managers such as `fnm` or `nvm` can read `ui/.nvmrc` automatically.
 2. Fork [vijay-yadav-code/Jinn](https://github.com/vijay-yadav-code/Jinn) on GitHub, then clone your fork and add the `upstream` remote (maintainers with write access can clone the repository directly):
 
 ```bash
@@ -69,7 +71,17 @@ Inside `backend/`:
 uv sync --locked
 ```
 
+`uv sync --locked` automatically creates `backend/.venv`. You do not need to create or manually activate a virtual environment — `uv run` commands (Section 5) use `backend/.venv` automatically.
+
 4. Run all local checks (Section 5) in both `ui/` and `backend/` to verify your environment.
+
+### Editor setup (optional — VS Code / Antigravity / Cursor)
+
+- Open the **repository root** and install the prompted extension recommendations from `.vscode/extensions.json`.
+- The shared `.vscode/settings.json` stays cross-platform: it points `basedpyright` and `ruff` at `backend/pyproject.toml`, scopes ESLint to `ui/`, and excludes `.venv` and `node_modules` from file watchers.
+- Once after `uv sync --locked`, run **Python: Select Interpreter** from the Command Palette and choose `backend/.venv` (`backend/.venv/bin/python` on macOS/Linux, `backend\.venv\Scripts\python.exe` on Windows). VS Code stores that choice locally rather than in Git.
+- Do **not** commit OS-specific interpreter paths or baseline suppression files (such as `basedpyright --writebaseline`). The commands in Section 5 remain the source of truth for checks.
+- **Troubleshooting:** If the `Python Environments` extension (`ms-python.vscode-python-envs`) hangs or resets the interpreter (for example, `pet` errors such as `Failed to parse refresh Array [Null]` or `glob expansion exceeded the limit of 10000 filesystem candidates`), add `"python.useEnvironmentsExtension": false` and `"python.locator": "js"` to your **User** `settings.json` and reload the window.
 
 ---
 
